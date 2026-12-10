@@ -41,6 +41,12 @@ export default function Rsvp({ onRsvp }: { onRsvp: () => void }) {
       return;
     }
 
+    if (!supabase) {
+      setErrorMessage('Reservations are temporarily unavailable because the database is not configured.');
+      setStatus('error');
+      return;
+    }
+
     const { error } = await supabase.from('rsvps').insert(payload);
 
     if (error) {

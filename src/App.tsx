@@ -13,6 +13,8 @@ export default function App() {
   const [attendeeCount, setAttendeeCount] = useState<number | null>(null);
 
   const refreshCount = useCallback(async () => {
+    if (!supabase) return;
+
     const { data, error } = await supabase.rpc('rsvp_count');
     if (!error && typeof data === 'number') {
       setAttendeeCount(data);
